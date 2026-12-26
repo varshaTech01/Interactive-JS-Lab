@@ -57,3 +57,104 @@ function showPrompt() {
             "Welcome " + name;
     }
 }
+// ADD TO CART
+
+function addToCart(name, price) {
+    let found = false;
+
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].name === name) {
+            cart[i].qty++;
+            found = true;
+        }
+    }
+
+    if (found === false) {
+        cart.push({
+            name: name,
+            price: price,
+            qty: 1
+        });
+    }
+
+    displayCart();
+}
+
+// DISPLAY CART
+
+function displayCart() {
+    let total = 0;
+    let result = "";
+
+    for (let i = 0; i < cart.length; i++) {
+        let amount = cart[i].price * cart[i].qty;
+        total += amount;
+
+        result += cart[i].name;
+        result += " - Rs." + cart[i].price;
+        result += " x " + cart[i].qty;
+
+        result += "<button onclick='changeQty(" + i + ",1)'>+</button>";
+        result += "<button onclick='changeQty(" + i + ",-1)'>-</button>";
+        result += "<button onclick='removeItem(" + i + ")'>Remove</button>";
+        result += "<br><br>";
+    }
+
+    let gst = calculateGST(total);
+    let finalAmount = total + gst;
+
+    result += "Subtotal: Rs." + total;
+    result += "<br>GST: Rs." + gst.toFixed(2);
+    result += "<br>Final Bill: Rs." + finalAmount.toFixed(2);
+
+    if (cart.length === 0) {
+        result = "Your cart is empty.";
+    }
+
+    document.getElementById("cart").innerHTML = result;
+}
+
+// CHANGE QUANTITY
+
+function changeQty(index, value) {
+    cart[index].qty += value;
+
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+    }
+
+    displayCart();
+}
+
+// REMOVE ITEM
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    displayCart();
+}
+
+// PLACE ORDER
+
+function placeOrder() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+    } else {
+        let answer = confirm("Confirm your order?");
+
+        if (answer) {
+            let name = prompt("Enter your name:");
+
+            if (name) {
+                alert("Thank you " + name + "! Order placed.");
+                cart = [];
+                displayCart();
+            }
+        }
+    }
+}
+
+// PAGE LOADED EVENT
+
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("Campus Canteen Loaded");
+});
