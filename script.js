@@ -35,3 +35,25 @@ function showFunctions() {
         "Total: Rs." + total +
         "<br>GST: Rs." + gst;
 }
+// POPUP BOXES
+
+function showAlert() {
+    alert("Welcome to " + canteenName);
+}
+
+function showConfirm() {
+    let answer = confirm("Do you want to continue?");
+
+    if (answer) {
+        alert("Thank you!");
+    }
+}
+
+function showPrompt() {
+    let name = prompt("Enter your name:");
+
+    if (name) {
+        document.getElementById("eventResult").innerHTML =
+            "Welcome " + name;
+    }
+}
