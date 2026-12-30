@@ -133,4 +133,10 @@ document.addEventListener("DOMContentLoaded", function() {
         duration: 1,
         stagger: 0.3
     });
+    // AOS ANIMATION
+    AOS.init({
+    duration: 1000,
+    once: true
+    });
+
 });
