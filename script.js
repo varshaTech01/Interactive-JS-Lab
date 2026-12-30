@@ -168,6 +168,12 @@ particlesJS("particles-js", {
         }
     }
 });
+
+// Vanilla Tilt Effect
+VanillaTilt.init(document.querySelectorAll(".food"), {
+    max: 10,
+    speed: 400
+});
 // PAGE LOADED EVENT
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -178,12 +184,7 @@ document.addEventListener("DOMContentLoaded", function() {
         duration: 1.5
     });
 
-    gsap.from(".food", {
-        opacity: 0,
-        y: 30,
-        duration: 1,
-        stagger: 0.3
-    });
+    
     // AOS ANIMATION
     AOS.init({
     duration: 1000,
