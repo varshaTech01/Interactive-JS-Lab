@@ -157,4 +157,16 @@ function placeOrder() {
 
 document.addEventListener("DOMContentLoaded", function() {
     console.log("Campus Canteen Loaded");
+      gsap.from("header h1", {
+        opacity: 0,
+        y: -40,
+        duration: 1.5
+    });
+
+    gsap.from(".food", {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        stagger: 0.3
+    });
 });
