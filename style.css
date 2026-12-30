@@ -51,6 +51,12 @@ h2 {
     color: white;
 }
 
+.home-content {
+    position: relative;
+    z-index: 2;
+}
+
+
 .food {
     display: inline-block;
     background: white;
@@ -127,6 +133,12 @@ footer {
 
 .food p {
     color: #333333;
+}
+#typing-text {
+    color: white;
+    font-size: 35px;
+    text-align: center;
+    min-height: 45px;
 }
 
 .food button {

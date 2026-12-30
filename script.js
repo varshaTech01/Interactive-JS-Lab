@@ -116,7 +116,24 @@ function placeOrder() {
         }
     }
 }
+// Typewriter Effect
 
+var typewriter = new Typewriter('#typing-text', {
+    loop: true,
+    delay: 60
+});
+
+typewriter
+    .typeString('Welcome to Campus Canteen!')
+    .pauseFor(1500)
+    .deleteAll()
+    .typeString('Order Your Favourite Food!')
+    .pauseFor(1500)
+    .deleteAll()
+    .typeString('Fresh Food, Happy Campus!')
+    .pauseFor(1500)
+    .deleteAll()
+    .start();
 // PAGE LOADED EVENT
 
 document.addEventListener("DOMContentLoaded", function() {
