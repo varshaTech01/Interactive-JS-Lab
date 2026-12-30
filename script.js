@@ -134,6 +134,40 @@ typewriter
     .pauseFor(1500)
     .deleteAll()
     .start();
+
+
+// Particles Effect
+
+particlesJS("particles-js", {
+    particles: {
+        number: {
+            value: 50
+        },
+        color: {
+            value: "#ffffff"
+        },
+        shape: {
+            type: "circle"
+        },
+        opacity: {
+            value: 1
+        },
+        size: {
+            value: 6
+        },
+        move: {
+            enable: true,
+            speed: 2
+        },
+        line_linked: {
+            enable: true,
+            distance: 130,
+            color: "#ffffff",
+            opacity: 0.3,
+            width: 1
+        }
+    }
+});
 // PAGE LOADED EVENT
 
 document.addEventListener("DOMContentLoaded", function() {
